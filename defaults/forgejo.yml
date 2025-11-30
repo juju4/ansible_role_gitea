@@ -4,3 +4,34 @@ gitea_theme_default: "forgejo-auto"
 gitea_themes: "forgejo-auto,forgejo-light,forgejo-dark,gitea-auto,gitea-light,gitea-dark,forgejo-auto-deuteranopia-protanopia,forgejo-light-deuteranopia-protanopia,forgejo-dark-deuteranopia-protanopia,forgejo-auto-tritanopia,forgejo-light-tritanopia,forgejo-dark-tritanopia"
 # yamllint enable rule:line-length
 gitea_gpg_local_key: EB114F5E6C0DC2BCDD183550A4B61A2DC5923710.asc
+
+gitea_login_source_enable: false
+# OpenID connect example
+gitea_login_source_id: 1
+gitea_login_source_type: 6
+gitea_login_source_name: PocketID
+gitea_login_source_is_active: 1
+gitea_login_source_is_sync_enabled: 0
+gitea_login_source_cfg:
+  Provider: openidConnect
+  ClientID: CLIENTID
+  ClientSecret:
+  OpenIDConnectAutoDiscoveryURL: https://openid.internal/.well-known/openid-configuration
+  CustomURLMapping: null
+  IconURL: ""
+  Scopes:
+    - openid
+    - email
+    - profile
+  AttributeSSHPublicKey: ""
+  RequiredClaimName: ""
+  RequiredClaimValue: ""
+  GroupClaimName: ""
+  AdminGroup: ""
+  GroupTeamMap: ""
+  GroupTeamMapRemoval: false
+  RestrictedGroup: ""
+  SkipLocalTwoFA: true
+gitea_login_source_refreshtoken: "{{ ansible_date_time.epoch }}"
+# set to 1975. not relevant for openid?
+gitea_login_source_expires_at: 176330397

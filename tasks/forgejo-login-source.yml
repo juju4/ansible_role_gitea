@@ -1,0 +1,17 @@
+---
+
+- name: Get current login_source records from db
+  ansible.builtin.command:
+    cmd: sqlite3 "{{ gitea_db_path }} 'select * from login_source;'"
+  changed_when: false
+  register: current_login_source
+
+- name: DISABLED Add new login_source to db
+  ansible.builtin.command:
+    cmd: >-
+      echo "INSERT INTO login_source VALUES('{{ gitea_login_source_id }}',
+        '{{ gitea_login_source_type }}', '{{ gitea_login_source_name }}',
+        '{{ gitea_login_source_is_active }}', '{{ gitea_login_source_is_sync_enabled }}',
+        '{{ gitea_login_source_cfg | to_json }}', '{{ gitea_login_source_refreshtoken }}',
+        '{{ gitea_login_source_expires_at }}');"
+  changed_when: false
